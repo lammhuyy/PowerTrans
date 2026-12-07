@@ -80,6 +80,10 @@ video {
 section {
   padding: 96px 0;
   position: relative;
+  scroll-margin-top: 76px;
+}
+#contactForm {
+  scroll-margin-top: 88px;
 }
 .btn {
   display: inline-flex;
@@ -121,17 +125,18 @@ section {
   left: 0;
   right: 0;
   z-index: 1000;
-  transition: background 0.25s ease, box-shadow 0.25s ease, padding 0.25s ease;
-  background: rgba(255, 255, 255, 0.4);
-  backdrop-filter: saturate(140%) blur(15px);
+  transition: background 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: saturate(160%) blur(16px);
+  border-bottom: 1px solid rgba(10, 37, 64, 0.08);
 }
 .nav {
   max-width: var(--max);
   margin: 0 auto;
-  padding: 14px 20px;
+  padding: 12px 20px;
   display: flex;
   align-items: center;
-  gap: 18px;
+  gap: 16px;
 }
 .brand {
   display: flex;
@@ -140,12 +145,15 @@ section {
   font-weight: 900;
   color: #0a2540;
   letter-spacing: 0.3px;
+  flex-shrink: 0;
 }
 .logo {
   width: 60px;
   height: 40px;
   background-image: url("Picture1.png");
-  background-size: cover;
+  background-size: contain;
+  background-position: center;
+  background-repeat: no-repeat;
   position: relative;
 }
 .nav-links {
@@ -153,7 +161,7 @@ section {
   margin-right: 10px;
   display: flex;
   align-items: center;
-  gap: 22px;
+  gap: 18px;
 }
 .nav-links a {
   color: #0a2540;
@@ -161,16 +169,45 @@ section {
   font-size: 15px;
   padding: 8px 10px;
   border-radius: 10px;
+  white-space: nowrap;
   transition: background 0.2s ease, color 0.2s ease;
 }
 .nav-links a:hover {
   background: rgba(10, 37, 64, 0.06);
 }
+.nav-links a.active {
+  color: #169c52;
+  background: rgba(46, 204, 113, 0.12);
+}
+.nav-cta {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
 .header.solid {
-  background: #fff;
+  background: rgba(255, 255, 255, 0.98);
   box-shadow: 0 8px 24px rgba(10, 37, 64, 0.12);
+  border-bottom-color: rgba(10, 37, 64, 0.06);
 }
 .menu-toggle {
+  display: none;
+  background: transparent;
+  color: #0a2540;
+  border: 1.5px solid rgba(10, 37, 64, 0.25);
+  border-radius: 10px;
+  padding: 8px 12px;
+  font-size: 18px;
+  line-height: 1;
+  font-weight: 800;
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+.menu-toggle:hover {
+  background: rgba(10, 37, 64, 0.06);
+  border-color: #0a2540;
+}
+.mobile-menu {
   display: none;
 }
 /* Hero */
@@ -770,10 +807,22 @@ footer {
     opacity: 1;
   }
 }
-/* Responsive */
+/* ========================
+   Responsive Design
+   ======================== */
+
+/* Tablet (iPad, màn hình vừa) */
 @media (max-width: 1024px) {
+  .nav-links {
+    gap: 8px;
+    margin-right: 4px;
+  }
+  .nav-links a {
+    font-size: 14px;
+    padding: 6px 8px;
+  }
   .hero-inner {
-    grid-template-columns: 1fr;
+    grid-template-columns: 1fr; /* hero xếp dọc */
     padding-top: 110px;
   }
   .grid-4 {
@@ -792,40 +841,60 @@ footer {
     grid-template-columns: 1fr 1fr;
   }
 }
-@media (max-width: 680px) {
-  .nav {
-    padding: 12px 16px;
-  }
-  .nav-links {
+
+/* Tablet nhỏ & Mobile nav collapse (≤860px) */
+@media (max-width: 860px) {
+  .nav-links,
+  .nav-cta {
     display: none;
+  }
+  .lang-btn {
+    margin-left: auto;
   }
   .menu-toggle {
     display: inline-flex;
-    margin-left: auto;
   }
-  .mobile-menu {
+  .mobile-menu.open {
     position: fixed;
     left: 10px;
     right: 10px;
-    top: 64px;
+    top: 68px;
     background: #ffffff;
     border: 1px solid #e6eef5;
     border-radius: 16px;
     box-shadow: var(--shadow-md);
-    padding: 8px;
+    padding: 10px;
     display: flex;
     flex-direction: column;
     gap: 6px;
     z-index: 999;
+    max-height: calc(100vh - 84px);
+    overflow-y: auto;
   }
-  .mobile-menu a {
+  .mobile-menu a:not(.btn) {
     padding: 12px;
     border-radius: 12px;
     font-weight: 800;
     color: #0a2540;
   }
-  .mobile-menu a:hover {
+  .mobile-menu a:not(.btn):hover {
     background: #f2f7ff;
+  }
+  .mobile-menu a.active:not(.btn) {
+    color: #169c52;
+    background: rgba(46, 204, 113, 0.12);
+  }
+  .mobile-menu a.btn {
+    margin-top: 4px;
+    width: 100%;
+  }
+}
+
+/* Mobile vừa (≤680px) */
+@media (max-width: 680px) {
+  .nav {
+    padding: 10px 16px;
+    gap: 10px;
   }
   .grid-4 {
     grid-template-columns: 1fr;
@@ -838,92 +907,6 @@ footer {
   }
   .hero h1 {
     font-size: 36px;
-  }
-}
-/* ========================
-   Responsive Design
-   ======================== */
-
-/* Tablet (iPad, màn hình vừa) */
-@media (max-width: 1024px) {
-  .hero-inner {
-    grid-template-columns: 1fr; /* hero xếp dọc */
-    padding-top: 110px;
-  }
-
-  .grid-4 {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .projects .grid-3 {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .about-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .contact-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .footer-top {
-    grid-template-columns: 1fr 1fr;
-  }
-}
-
-/* Mobile vừa (≤680px) */
-@media (max-width: 680px) {
-  .nav {
-    padding: 12px 16px;
-  }
-
-  .nav-links {
-    display: none; /* ẩn menu ngang */
-  }
-
-  .menu-toggle {
-    display: inline-flex; /* hiện nút menu ☰ */
-    margin-left: auto;
-  }
-
-  .mobile-menu {
-    position: fixed;
-    left: 10px;
-    right: 10px;
-    top: 62px;
-    background: #ffffff;
-    border: 1px solid #e6eef5;
-    border-radius: 16px;
-    box-shadow: var(--shadow-md);
-    padding: 8px;
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    z-index: 999;
-  }
-
-  .mobile-menu a {
-    padding: 12px;
-    border-radius: 12px;
-    font-weight: 800;
-    color: #0a2540;
-  }
-
-  .mobile-menu a:hover {
-    background: #f2f7ff;
-  }
-
-  .grid-4 {
-    grid-template-columns: 1fr;
-  }
-
-  .projects .grid-3 {
-    grid-template-columns: 1fr;
-  }
-
-  section {
-    padding: 80px 0;
   }
 }
 
@@ -992,9 +975,10 @@ footer {
 }
 
 /* Điều chỉnh responsive cho mobile menu */
-@media (max-width: 680px) {
+@media (max-width: 860px) {
   .lang-switch-mobile {
-    margin-top: 10px;
+    margin-left: 0;
+    margin-top: 6px;
     width: 100%;
     justify-content: center;
   }
