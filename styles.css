@@ -159,17 +159,22 @@ section {
 .nav-links {
   margin-left: auto;
   margin-right: 10px;
-  display: flex;
+  display: grid;
+  grid-template-columns: 92px 110px 96px 104px 86px 86px;
   align-items: center;
-  gap: 18px;
+  gap: 6px;
 }
 .nav-links a {
   color: #0a2540;
   font-weight: 700;
   font-size: 15px;
-  padding: 8px 10px;
+  padding: 8px 6px;
   border-radius: 10px;
   white-space: nowrap;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   transition: background 0.2s ease, color 0.2s ease;
 }
 .nav-links a:hover {
@@ -182,6 +187,8 @@ section {
 .nav-cta {
   white-space: nowrap;
   flex-shrink: 0;
+  min-width: 172px;
+  text-align: center;
 }
 .header.solid {
   background: rgba(255, 255, 255, 0.98);
@@ -814,12 +821,17 @@ footer {
 /* Tablet (iPad, màn hình vừa) */
 @media (max-width: 1024px) {
   .nav-links {
-    gap: 8px;
+    grid-template-columns: 84px 102px 88px 96px 78px 78px;
+    gap: 4px;
     margin-right: 4px;
   }
   .nav-links a {
     font-size: 14px;
-    padding: 6px 8px;
+    padding: 6px 4px;
+  }
+  .nav-cta {
+    min-width: 156px;
+    padding: 12px 16px;
   }
   .hero-inner {
     grid-template-columns: 1fr; /* hero xếp dọc */
@@ -842,8 +854,8 @@ footer {
   }
 }
 
-/* Tablet nhỏ & Mobile nav collapse (≤860px) */
-@media (max-width: 860px) {
+/* Tablet nhỏ & Mobile nav collapse (≤920px) */
+@media (max-width: 920px) {
   .nav-links,
   .nav-cta {
     display: none;
@@ -959,6 +971,7 @@ footer {
   border: 1px solid #0a2540;
   color: #0a2540;
   padding: 6px 12px;
+  min-width: 78px;
   border-radius: 8px;
   font-weight: 700;
   font-size: 14px;
@@ -966,7 +979,9 @@ footer {
   transition: all 0.2s ease;
   display: flex;
   align-items: center;
+  justify-content: center;
   gap: 6px;
+  flex-shrink: 0;
 }
 
 .lang-btn:hover {
@@ -975,7 +990,7 @@ footer {
 }
 
 /* Điều chỉnh responsive cho mobile menu */
-@media (max-width: 860px) {
+@media (max-width: 920px) {
   .lang-switch-mobile {
     margin-left: 0;
     margin-top: 6px;
