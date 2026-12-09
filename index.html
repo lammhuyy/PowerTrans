@@ -62,7 +62,7 @@
           ☰
         </button>
       </nav>
-      <div id="mobileMenu" class="mobile-menu">
+      <div id="mobileMenu" class="mobile-menu" inert>
         <a href="#home" onclick="toggleMenu()" data-i18n="nav_home"
           >Trang chủ</a
         >
@@ -1594,6 +1594,7 @@
         const willOpen =
           typeof forceState === "boolean" ? forceState : !m.classList.contains("open");
         m.classList.toggle("open", willOpen);
+        m.inert = !willOpen;
         if (btn) btn.setAttribute("aria-expanded", willOpen ? "true" : "false");
       }
 
@@ -1746,17 +1747,6 @@
           btn.disabled = false;
         }
       }
-
-      // Accessibility: focus ring
-      const focusables =
-        'a, button, input, textarea, [tabindex]:not([tabindex="-1"])';
-      $$(focusables).forEach((el) => {
-        el.addEventListener(
-          "focus",
-          () => (el.style.outline = "2px solid #2ECC71")
-        );
-        el.addEventListener("blur", () => (el.style.outline = "none"));
-      });
 
       // Year
       $("#year").textContent = new Date().getFullYear();
