@@ -1,0 +1,15 @@
+.agents/
+agents/
+.env
+.env.*
+*.log
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# Cloudflare Wrangler
+.wrangler/
+.dev.vars
+.dev.vars.*
