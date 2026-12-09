@@ -1,8 +1,5 @@
 * {
   box-sizing: border-box;
-  /* Font Nunito ưu tiên số 1, nếu lỗi sẽ dùng font hệ thống (system-ui) */
-  font-family: "Nunito", system-ui, -apple-system, "Segoe UI", Roboto,
-    sans-serif !important;
 }
 :root {
   --blue: #0a2540; /* Deep Tech Blue */
@@ -33,25 +30,18 @@ html {
 }
 body {
   margin: 0;
-  font-family: "Nunito", system-ui, -apple-system, Segoe UI, Roboto, Helvetica,
-    Arial;
+  font-family: "Nunito", system-ui, -apple-system, "Segoe UI", Roboto, Helvetica,
+    Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
   color: var(--text);
   background: #fff;
   line-height: 1.65;
 }
-h1,
-h2,
-h3,
-h4,
-h5,
-h6,
 input,
 textarea,
 button,
-select,
-a,
-.btn {
-  font-family: "Nunito", system-ui, sans-serif !important;
+select {
+  font-family: inherit;
 }
 h1,
 h2,
@@ -60,16 +50,20 @@ h4 {
   margin: 0 0 12px;
   line-height: 1.2;
   color: #0b1f33;
+  text-wrap: balance;
 }
 h1 {
   font-weight: 800;
+  letter-spacing: -0.02em;
 }
 h2 {
   font-weight: 800;
   font-size: 32px;
+  letter-spacing: -0.015em;
 }
 p {
   margin: 0 0 14px;
+  text-wrap: pretty;
 }
 a {
   text-decoration: none;
@@ -107,7 +101,7 @@ section {
   border-radius: 999px;
   border: 0;
   cursor: pointer;
-  box-shadow: 0 12px 24px rgba(46, 204, 113, 0.25);
+  box-shadow: 0 8px 20px rgba(10, 37, 64, 0.16);
   transform: translateZ(0);
   transition: transform var(--dur-hover) var(--ease-out),
     box-shadow var(--dur-nav-move) var(--ease-out),
@@ -119,9 +113,9 @@ section {
 }
 @media (hover: hover) and (pointer: fine) {
   .btn:hover {
-    transform: translateY(-2px) scale(1.02);
+    transform: translateY(-2px);
     filter: brightness(1.05);
-    box-shadow: 0 18px 40px rgba(46, 204, 113, 0.35);
+    box-shadow: 0 14px 28px rgba(10, 37, 64, 0.22);
   }
 }
 .btn-outline {
@@ -388,29 +382,44 @@ section {
   transition: transform 0.22s ease, box-shadow 0.25s ease;
 }
 .thunhat {
-  background: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)),
+  background: linear-gradient(
+      180deg,
+      rgba(10, 37, 64, 0.45) 0%,
+      rgba(10, 37, 64, 0.84) 100%
+    ),
     url("assets/images/solar.jpg");
-  opacity: 0.9;
   background-size: cover;
-  backdrop-filter: saturate(130%) brightness(0.5);
+  background-position: center;
 }
 .thuhai {
-  background: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)),
+  background: linear-gradient(
+      180deg,
+      rgba(10, 37, 64, 0.45) 0%,
+      rgba(10, 37, 64, 0.84) 100%
+    ),
     url("assets/images/pexels-kindelmedia-9799712.jpg");
-  opacity: 0.9;
   background-size: cover;
+  background-position: center;
 }
 .thuba {
-  background: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)),
+  background: linear-gradient(
+      180deg,
+      rgba(10, 37, 64, 0.45) 0%,
+      rgba(10, 37, 64, 0.84) 100%
+    ),
     url("assets/images/pexels-cristian-rojas-8853507.jpg");
-  opacity: 0.9;
   background-size: cover;
+  background-position: center;
 }
 .thutu {
-  background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)),
+  background: linear-gradient(
+      180deg,
+      rgba(10, 37, 64, 0.45) 0%,
+      rgba(10, 37, 64, 0.86) 100%
+    ),
     url("assets/images/im4.jpg");
-  opacity: 0.9;
   background-size: cover;
+  background-position: center;
 }
 
 .count {
@@ -458,46 +467,31 @@ section {
   stroke: #0a2540;
 }
 /* About */
-.about-grid {
-  display: grid;
-  grid-template-columns: 1.05fr 1fr;
-  gap: 26px;
-  align-items: center;
-}
-.about-img-wrap {
-  position: relative;
-}
-.about-img {
-  border-radius: 20px;
-  overflow: hidden;
-  box-shadow: var(--shadow-md);
-  transform: translateY(6px);
-}
 .card1 {
-  background: linear-gradient(
-    135deg,
-    /* 0,0 → 1,1 nghĩa là chéo từ trên trái sang dưới phải */ #0a2540 0%,
-    #123a64 60%,
-    #2ecc71 100%
-  );
+  background: #0a2540;
+  border-left: 4px solid var(--green);
   border-radius: var(--radius);
   box-shadow: var(--shadow-sm);
   padding: 22px;
   position: relative;
   overflow: hidden;
-  transition: transform 0.22s ease, box-shadow 0.25s ease;
+  transition: transform var(--dur-nav-move) var(--ease-out),
+    box-shadow var(--dur-nav-move) var(--ease-out);
 }
 .card1 h3 {
-  font-size: 18px; /* Đảm bảo kích thước tiêu đề, thêm nếu chưa có */
+  font-size: 18px;
   font-weight: 700;
-  color: #ffffff; /* Thay đổi màu tiêu đề thành trắng */
+  color: #ffffff;
   margin: 0 0 10px;
 }
 
 .card1 li {
   font-size: 16px;
-  color: #ffffff; /* Thay đổi màu đoạn văn thành trắng */
-  margin: 0;
+  color: #eaf2f9;
+  margin: 0 0 6px;
+}
+.card1 li:last-child {
+  margin-bottom: 0;
 }
 .about-float {
   position: static;
@@ -556,17 +550,17 @@ section {
 .timeline:before {
   content: "";
   position: absolute;
-  left: 20px;
+  left: 19px;
   top: 0;
   bottom: 0;
-  width: 4px;
-  background: linear-gradient(#dfe7ef, #bcd2ff);
+  width: 2px;
+  background: #d5e1ee;
   border-radius: 6px;
 }
 .mile {
   position: relative;
   margin: 0 0 22px 0;
-  padding-left: 60px;
+  padding-left: 56px;
 }
 .dot {
   position: absolute;
@@ -577,7 +571,7 @@ section {
   border-radius: 50%;
   background: #fff;
   border: 4px solid var(--green);
-  box-shadow: 0 6px 18px rgba(46, 204, 113, 0.35);
+  box-shadow: 0 2px 6px rgba(10, 37, 64, 0.12);
 }
 .mile .year {
   font-weight: 900;
@@ -612,16 +606,24 @@ section {
   padding: 22px;
 }
 .solution .cover {
-  height: 130px;
+  width: 100%;
+  height: 200px;
   background-size: cover;
   background-position: center;
+  background-repeat: no-repeat;
   position: relative;
   overflow: hidden;
   filter: brightness(0.95) saturate(1.05);
-  transition: transform 0.5s ease;
+  transition: transform 0.45s var(--ease-out);
 }
-.solution:hover .cover {
-  transform: scale(1.06);
+@media (hover: hover) and (pointer: fine) {
+  .solution:hover .cover {
+    transform: scale(1.04);
+  }
+  .link:hover {
+    transform: translateX(2px);
+    color: #6ee39a;
+  }
 }
 .solution .title {
   font-weight: 800;
@@ -637,49 +639,25 @@ section {
   gap: 8px;
   color: var(--green);
   font-weight: 800;
-  transition: transform 0.18s ease, color 0.18s ease;
-}
-.link:hover {
-  transform: translateX(2px);
-  color: #6ee39a;
+  transition: transform var(--dur-hover) ease, color var(--dur-hover) ease;
 }
 .cover1 {
   background-image: url("assets/images/img2.jpg");
-  background-size: cover; /* cho ảnh phủ kín khung */
-  background-position: center; /* canh giữa ảnh */
-  background-repeat: no-repeat; /* không lặp ảnh */
-  width: 100%;
-  height: 200px; /* hoặc đặt chiều cao mong muốn */
 }
 .cover2 {
   background-image: url("assets/images/img1.jpg");
-  background-size: cover; /* cho ảnh phủ kín khung */
-  background-position: center; /* canh giữa ảnh */
-  background-repeat: no-repeat; /* không lặp ảnh */
-  width: 100%;
-  height: 200px; /* hoặc đặt chiều cao mong muốn */
 }
 .cover3 {
   background-image: url("assets/images/img3.jpg");
-  background-size: cover; /* cho ảnh phủ kín khung */
-  background-position: center; /* canh giữa ảnh */
-  background-repeat: no-repeat; /* không lặp ảnh */
-  width: 100%;
-  height: 200px; /* hoặc đặt chiều cao mong muốn */
 }
 .cover4 {
   background-image: url("assets/images/img4.png");
-  background-size: cover; /* cho ảnh phủ kín khung */
-  background-position: center; /* canh giữa ảnh */
-  background-repeat: no-repeat; /* không lặp ảnh */
-  width: 100%;
-  height: 200px; /* hoặc đặt chiều cao mong muốn */
 }
 
 /* Projects */
 .projects .grid-3 {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   gap: 18px;
 }
 .project {
@@ -697,23 +675,21 @@ section {
   height: 100%;
   object-fit: cover;
   transform: scale(1);
-  transition: transform 0.5s ease;
+  transition: transform 0.45s var(--ease-out);
 }
-.project:hover .thumb img {
-  transform: scale(1.08);
+@media (hover: hover) and (pointer: fine) {
+  .project:hover .thumb img {
+    transform: scale(1.06);
+  }
 }
 .project .overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(to top, rgba(10, 37, 64, 0.65), transparent 55%);
+  background: linear-gradient(to top, rgba(10, 37, 64, 0.82), transparent 62%);
   display: flex;
   align-items: flex-end;
-  padding: 16px;
+  padding: 12px;
   color: #fff;
-  opacity: 0;
-  transition: opacity 0.25s ease;
-}
-.project:hover .overlay {
   opacity: 1;
 }
 .overlay .meta {
@@ -762,11 +738,14 @@ section {
     transform: translateX(0);
   }
   to {
-    transform: translateX(-25%);
+    transform: translateX(-50%);
   }
 }
 
 /* Contact */
+.contact-mobile-cta {
+  display: none;
+}
 .contact {
   background: linear-gradient(180deg, #0a2540, #081c31);
   color: #eaf2f9;
@@ -781,6 +760,21 @@ section {
   background: rgba(255, 255, 255, 0.06);
   border: 1px solid rgba(255, 255, 255, 0.12);
   color: #eaf2f9;
+  display: flex;
+  flex-direction: column;
+}
+#contactForm {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+#contactForm .field:has(textarea) {
+  flex: 1;
+}
+#contactForm textarea {
+  flex: 1;
+  min-height: 110px;
+  resize: vertical;
 }
 form .row {
   display: grid;
@@ -840,8 +834,9 @@ footer {
 .logo1 {
   width: 150px;
   height: 90px;
-  background-size: cover;
-  position: sticky;
+  background-size: contain;
+  background-position: left center;
+  background-repeat: no-repeat;
   background-image: url("assets/images/Picture2.png");
 }
 .bottom {
@@ -853,18 +848,19 @@ footer {
 /* Micro-interactions: On-scroll reveal */
 .reveal {
   opacity: 0;
-  transform: translateY(24px);
-  transition: opacity 0.7s ease, transform 0.7s ease;
+  transform: translateY(20px);
+  transition: opacity 0.6s var(--ease-out), transform 0.6s var(--ease-out);
 }
 .reveal.show {
   opacity: 1;
   transform: translateY(0);
 }
-.reveal p {
-  font-size: 19px; /* Đảm bảo kích thước tiêu đề, thêm nếu chưa có */
-  /*font-weight: 700;
-  /*color: #ffffff; /* Thay đổi màu tiêu đề thành trắng */
-  margin: 0 0 10px;
+@media (prefers-reduced-transparency: reduce) {
+  .header,
+  .glass {
+    background: #ffffff;
+    backdrop-filter: none;
+  }
 }
 /* Keyframes for subtle entrance */
 @keyframes fadeIn {
@@ -904,11 +900,11 @@ footer {
   .projects .grid-3 {
     grid-template-columns: repeat(2, 1fr);
   }
-  .about-grid {
-    grid-template-columns: 1fr;
-  }
   .contact-grid {
     grid-template-columns: 1fr;
+  }
+  .contact-mobile-cta {
+    display: block;
   }
   .footer-top {
     grid-template-columns: 1fr 1fr;
