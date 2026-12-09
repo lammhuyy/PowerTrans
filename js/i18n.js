@@ -103,6 +103,8 @@ const translations = {
     contact_desc:
       "PowerTrans đồng hành cùng doanh nghiệp và cộng đồng trong hành trình chuyển đổi năng lượng sạch, với công nghệ tiên tiến và dịch vụ tận tâm.",
     addr_label: "Địa chỉ:",
+    phone_label: "Điện thoại:",
+    tax_label: "Mã số thuế:",
     btn_contact_us: "Liên hệ ngay",
     form_name: "Họ và tên",
     ph_name: "Nguyễn Văn A",
@@ -124,7 +126,8 @@ const translations = {
       "Kiến tạo giải pháp điện mặt trời công nghệ cao, tin cậy và bền vững cho Việt Nam",
     foot_links: "Liên kết nhanh",
     foot_info: "Thông tin",
-    footer_addr: "121Bis Nguyễn Văn Trỗi, P.11, Q. Phú Nhuận, TP.HCM",
+    footer_addr:
+      "Tòa nhà Lucky House - 262 Huỳnh Văn Bánh, Phường Phú Nhuận, Thành phố Hồ Chí Minh, Việt Nam",
   },
   en: {
     page_title: "PowerTrans — Shaping the Future of Renewable Energy",
@@ -229,6 +232,8 @@ const translations = {
     contact_desc:
       "PowerTrans accompanies businesses and communities on the journey toward clean energy transition, with cutting-edge technology and engineering excellence.",
     addr_label: "Address:",
+    phone_label: "Phone:",
+    tax_label: "Tax ID:",
     btn_contact_us: "Contact Us",
     form_name: "Full Name",
     ph_name: "Nguyen Van A",
@@ -251,7 +256,7 @@ const translations = {
     foot_links: "Quick Links",
     foot_info: "Information",
     footer_addr:
-      "121Bis Nguyen Van Troi, Ward 11, Phu Nhuan District, Ho Chi Minh City, Vietnam",
+      "Lucky House Building - 262 Huynh Van Banh, Phu Nhuan Ward, Ho Chi Minh City, Vietnam",
   },
 };
 
