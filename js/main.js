@@ -124,6 +124,7 @@ function animateCounter(el) {
       val.toFixed(decimals).replace(/\B(?=(\d{3})+(?!\d))/g, ",") +
       suffix;
     if (p < 1) requestAnimationFrame(tick);
+    else el.dataset.animated = "true";
   }
   requestAnimationFrame(tick);
 }

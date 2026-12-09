@@ -89,7 +89,11 @@
           >Yêu cầu báo giá</a
         >
 
-        <button class="lang-btn lang-switch-mobile" onclick="toggleLanguage()">
+        <button
+          class="lang-btn lang-switch-mobile"
+          onclick="toggleLanguage()"
+          data-i18n="lang_switch_mobile"
+        >
           🌐 Đổi ngôn ngữ (VN/EN)
         </button>
       </div>
@@ -410,10 +414,16 @@
           </div>
           <div class="mile reveal">
             <div class="dot"></div>
-            <div class="year">2020 – Nay</div>
+            <div class="year" data-i18n="mile_2_year">2020 – Nay</div>
             <div class="big">
               <span data-i18n="mile_2_big_pre">Đạt doanh thu ~</span>
-              <span class="counter" data-to="20" data-suffix=" Tr USD">0</span>
+              <span
+                class="counter"
+                data-to="20"
+                data-suffix=" Tr USD"
+                data-i18n-suffix="unit_musd"
+                >0</span
+              >
               <span data-i18n="mile_2_big_suff">(thiết bị)</span>
             </div>
             <div class="muted" data-i18n="mile_2_desc">
@@ -425,7 +435,13 @@
             <div class="year">2021 – 2022</div>
             <div class="big">
               <span data-i18n="mile_3_big_pre">Tăng trưởng thêm ~</span>
-              <span class="counter" data-to="40" data-suffix=" Tr USD">0</span>
+              <span
+                class="counter"
+                data-to="40"
+                data-suffix=" Tr USD"
+                data-i18n-suffix="unit_musd"
+                >0</span
+              >
               <span data-i18n="mile_3_big_suff">(Thương mại & EPC)</span>
             </div>
             <div class="muted" data-i18n="mile_3_desc">

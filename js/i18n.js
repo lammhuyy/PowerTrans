@@ -9,6 +9,7 @@ const translations = {
     nav_projects: "Dự án",
     nav_contact: "Liên hệ",
     btn_quote: "Tư vấn",
+    lang_switch_mobile: "🌐 Đổi ngôn ngữ (VN/EN)",
 
     hero_title: "Định hình Tương lai Năng lượng Tái tạo",
     hero_desc:
@@ -64,8 +65,10 @@ const translations = {
     mile_sub: "Các cột mốc phát triển",
     mile_1_big: "tấm pin & inverter đã cung cấp",
     mile_1_desc: "Hoàn thành > 20 dự án với tổng công suất ~15 MW",
+    mile_2_year: "2020 – Nay",
     mile_2_big_pre: "Đạt doanh thu ~",
     mile_2_big_suff: "(thiết bị)",
+    unit_musd: " Tr USD",
     mile_2_desc: "Ra mắt inverter OEM cho phân khúc dân dụng",
     mile_3_big_pre: "Tăng trưởng thêm ~",
     mile_3_big_suff: "(Thương mại & EPC)",
@@ -138,6 +141,7 @@ const translations = {
     nav_projects: "Projects",
     nav_contact: "Contact",
     btn_quote: "Request a Quote",
+    lang_switch_mobile: "🌐 Switch Language (VN/EN)",
 
     hero_title: "Shaping the Future of Renewable Energy",
     hero_desc:
@@ -193,8 +197,10 @@ const translations = {
     mile_sub: "Milestones of Development",
     mile_1_big: "of solar panels & inverters are supplied",
     mile_1_desc: "Completed > 20 projects with a total capacity of ~15 MW",
+    mile_2_year: "2020 – Present",
     mile_2_big_pre: "Achieved revenue of ~",
     mile_2_big_suff: "(equipment)",
+    unit_musd: " M USD",
     mile_2_desc: "Launched OEM inverters for the residential segment",
     mile_3_big_pre: "Additional growth of ~",
     mile_3_big_suff: "(Trading & EPC)",
@@ -273,6 +279,22 @@ function updateContent() {
   document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
     const key = el.getAttribute("data-i18n-placeholder");
     if (t[key]) el.setAttribute("placeholder", t[key]);
+  });
+
+  document.querySelectorAll("[data-i18n-suffix]").forEach((el) => {
+    const key = el.getAttribute("data-i18n-suffix");
+    if (t[key]) {
+      el.dataset.suffix = t[key];
+      if (el.dataset.animated === "true") {
+        const to = parseFloat(el.dataset.to || "0");
+        const prefix = el.dataset.prefix || "";
+        const decimals = el.dataset.decimals ? parseInt(el.dataset.decimals, 10) : 0;
+        el.textContent =
+          prefix +
+          to.toFixed(decimals).replace(/\B(?=(\d{3})+(?!\d))/g, ",") +
+          t[key];
+      }
+    }
   });
 
   const langIcon = document.getElementById("langIcon");
