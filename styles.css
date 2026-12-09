@@ -320,7 +320,22 @@ section {
   color: #0a2540;
   border-radius: var(--radius);
   box-shadow: var(--shadow-md);
-  padding: 22px;
+  padding: 24px;
+}
+.glass-slogan {
+  font-size: 15px;
+  font-weight: 600;
+  color: #364b63;
+  margin: 0 0 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(10, 37, 64, 0.1);
+  text-wrap: balance;
+}
+.glass-list {
+  padding-left: 18px;
+  margin: 0;
+  display: grid;
+  gap: 8px;
 }
 .kpis {
   display: flex;
