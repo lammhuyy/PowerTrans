@@ -1,5 +1,6 @@
 .agents/
 agents/
+AGENTS.md
 .env
 .env.*
 *.log
@@ -8,6 +9,7 @@ Thumbs.db
 desktop.ini
 .vscode/
 .idea/
+.plan/
 
 # Cloudflare Wrangler
 .wrangler/
