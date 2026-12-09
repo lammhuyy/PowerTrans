@@ -125,7 +125,10 @@ section {
   left: 0;
   right: 0;
   z-index: 1000;
-  transition: background 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  transition: background 0.35s cubic-bezier(0.4, 0, 0.2, 1),
+    box-shadow 0.35s cubic-bezier(0.4, 0, 0.2, 1),
+    border-color 0.35s ease,
+    backdrop-filter 0.35s ease;
   background: rgba(255, 255, 255, 0.86);
   backdrop-filter: saturate(160%) blur(16px);
   border-bottom: 1px solid rgba(10, 37, 64, 0.08);
@@ -160,11 +163,12 @@ section {
   margin-left: auto;
   margin-right: 10px;
   display: grid;
-  grid-template-columns: 92px 110px 96px 104px 86px 86px;
+  grid-template-columns: 92px 110px 104px 96px 86px 86px;
   align-items: center;
   gap: 6px;
 }
 .nav-links a {
+  position: relative;
   color: #0a2540;
   font-weight: 700;
   font-size: 15px;
@@ -175,7 +179,22 @@ section {
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: background 0.2s ease, color 0.2s ease;
+  transition: background 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+    color 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+    transform 0.25s ease;
+}
+.nav-links a::after {
+  content: "";
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 3px;
+  height: 2.5px;
+  border-radius: 999px;
+  background: var(--green);
+  transform: scaleX(0);
+  opacity: 0;
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.25s ease;
 }
 .nav-links a:hover {
   background: rgba(10, 37, 64, 0.06);
@@ -183,6 +202,10 @@ section {
 .nav-links a.active {
   color: #169c52;
   background: rgba(46, 204, 113, 0.12);
+}
+.nav-links a.active::after {
+  transform: scaleX(1);
+  opacity: 1;
 }
 .nav-cta {
   white-space: nowrap;
@@ -821,7 +844,7 @@ footer {
 /* Tablet (iPad, màn hình vừa) */
 @media (max-width: 1024px) {
   .nav-links {
-    grid-template-columns: 84px 102px 88px 96px 78px 78px;
+    grid-template-columns: 84px 102px 96px 88px 78px 78px;
     gap: 4px;
     margin-right: 4px;
   }
@@ -866,7 +889,7 @@ footer {
   .menu-toggle {
     display: inline-flex;
   }
-  .mobile-menu.open {
+  .mobile-menu {
     position: fixed;
     left: 10px;
     right: 10px;
@@ -882,12 +905,26 @@ footer {
     z-index: 999;
     max-height: calc(100vh - 84px);
     overflow-y: auto;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(-10px) scale(0.98);
+    transition: opacity 0.25s cubic-bezier(0.4, 0, 0.2, 1),
+      transform 0.25s cubic-bezier(0.4, 0, 0.2, 1),
+      visibility 0.25s ease;
+  }
+  .mobile-menu.open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0) scale(1);
   }
   .mobile-menu a:not(.btn) {
     padding: 12px;
     border-radius: 12px;
     font-weight: 800;
     color: #0a2540;
+    transition: background 0.25s ease, color 0.25s ease;
   }
   .mobile-menu a:not(.btn):hover {
     background: #f2f7ff;

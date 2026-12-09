@@ -28,8 +28,8 @@
         <div class="nav-links">
           <a href="#home" data-i18n="nav_home">Trang chủ</a>
           <a href="#about" data-i18n="nav_about">Về chúng tôi</a>
-          <a href="#solutions" data-i18n="nav_solutions">Giải pháp</a>
           <a href="#milestones" data-i18n="nav_milestones">Cột mốc</a>
+          <a href="#solutions" data-i18n="nav_solutions">Giải pháp</a>
           <a href="#projects" data-i18n="nav_projects">Dự án</a>
           <a href="#contact" data-i18n="nav_contact">Liên hệ</a>
         </div>
@@ -69,11 +69,11 @@
         <a href="#about" onclick="toggleMenu()" data-i18n="nav_about"
           >Về chúng tôi</a
         >
-        <a href="#solutions" onclick="toggleMenu()" data-i18n="nav_solutions"
-          >Giải pháp</a
-        >
         <a href="#milestones" onclick="toggleMenu()" data-i18n="nav_milestones"
           >Cột mốc</a
+        >
+        <a href="#solutions" onclick="toggleMenu()" data-i18n="nav_solutions"
+          >Giải pháp</a
         >
         <a href="#projects" onclick="toggleMenu()" data-i18n="nav_projects"
           >Dự án</a
@@ -1554,18 +1554,23 @@
 
       // Header solid on scroll & active nav link highlight
       const header = $("#header");
-      const navLinks = $$('.nav-links a[href^="#"], .mobile-menu a[href^="#"]');
-      const trackedSections = ["home", "about", "solutions", "milestones", "projects", "contact"]
+      const navLinks = $$('.nav-links a[href^="#"], .mobile-menu a[href^="#"]:not(.btn)');
+      const trackedSections = ["home", "about", "milestones", "solutions", "projects", "contact"]
         .map((id) => document.getElementById(id))
         .filter(Boolean);
 
       const updateActiveNav = () => {
-        const scrollPos = window.scrollY + (header ? header.offsetHeight + 40 : 120);
+        const headerH = header ? header.offsetHeight : 72;
+        const scrollPos = window.scrollY + headerH + Math.min(180, window.innerHeight * 0.25);
         let currentId = trackedSections[0] ? trackedSections[0].id : "home";
         for (const sec of trackedSections) {
           if (sec.offsetTop <= scrollPos) {
             currentId = sec.id;
           }
+        }
+        if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) {
+          const lastSec = trackedSections[trackedSections.length - 1];
+          if (lastSec) currentId = lastSec.id;
         }
         navLinks.forEach((link) => {
           const isMatch = link.getAttribute("href") === "#" + currentId;
