@@ -28,9 +28,6 @@
   outline: 2px solid rgba(10, 37, 64, 0.55);
   outline-offset: 2px;
 }
-* {
-  box-sizing: border-box;
-}
 html {
   scroll-behavior: smooth;
 }
@@ -165,7 +162,7 @@ section {
 .logo {
   width: 60px;
   height: 40px;
-  background-image: url("Picture1.png");
+  background-image: url("assets/images/Picture1.png");
   background-size: contain;
   background-position: center;
   background-repeat: no-repeat;
@@ -379,26 +376,26 @@ section {
 }
 .thunhat {
   background: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)),
-    url("solar.jpg");
+    url("assets/images/solar.jpg");
   opacity: 0.9;
   background-size: cover;
   backdrop-filter: saturate(130%) brightness(0.5);
 }
 .thuhai {
   background: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)),
-    url("pexels-kindelmedia-9799712.jpg");
+    url("assets/images/pexels-kindelmedia-9799712.jpg");
   opacity: 0.9;
   background-size: cover;
 }
 .thuba {
   background: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)),
-    url("pexels-cristian-rojas-8853507.jpg");
+    url("assets/images/pexels-cristian-rojas-8853507.jpg");
   opacity: 0.9;
   background-size: cover;
 }
 .thutu {
   background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)),
-    url("im4.jpg");
+    url("assets/images/im4.jpg");
   opacity: 0.9;
   background-size: cover;
 }
@@ -406,35 +403,27 @@ section {
 .count {
   font-size: 26px;
   font-weight: 900;
-  color: white; /* Thay đổi màu chữ thành trắng */
+  color: #0a2540;
   margin-bottom: 6px;
 }
 
+.card .count,
+.count[data-to] {
+  color: #ffffff;
+}
+
 .card h3 {
-  font-size: 18px; /* Đảm bảo kích thước tiêu đề, thêm nếu chưa có */
+  font-size: 18px;
   font-weight: 700;
-  color: #ffffff; /* Thay đổi màu tiêu đề thành trắng */
+  color: #ffffff;
   margin: 0 0 10px;
 }
 
 .card p {
   font-size: 14px;
-  color: #ffffff; /* Thay đổi màu đoạn văn thành trắng */
+  color: #ffffff;
   margin: 0;
 }
-.count {
-  font-size: 26px;
-  font-weight: 900;
-  color: #ffffff; /* Đảm bảo số thành màu trắng */
-  margin-bottom: 6px;
-}
-
-/* Đảm bảo áp dụng cho các phần tử có data-to và data-suffix */
-.count[data-to] {
-  color: #ffffff; /* Áp dụng màu trắng cho số có data-to */
-}
-
-/* Nếu bạn muốn suffix (%+) cũng trắng, thêm style này */
 
 .card:hover {
   transform: translateY(-6px);
@@ -452,12 +441,6 @@ section {
 }
 .line-icon svg {
   stroke: #0a2540;
-}
-.count {
-  font-size: 26px;
-  font-weight: 900;
-  color: #0a2540;
-  margin-bottom: 6px;
 }
 /* About */
 .about-grid {
@@ -639,7 +622,7 @@ section {
   color: #6ee39a;
 }
 .cover1 {
-  background-image: url("img2.jpg");
+  background-image: url("assets/images/img2.jpg");
   background-size: cover; /* cho ảnh phủ kín khung */
   background-position: center; /* canh giữa ảnh */
   background-repeat: no-repeat; /* không lặp ảnh */
@@ -647,7 +630,7 @@ section {
   height: 200px; /* hoặc đặt chiều cao mong muốn */
 }
 .cover2 {
-  background-image: url("img1.jpg");
+  background-image: url("assets/images/img1.jpg");
   background-size: cover; /* cho ảnh phủ kín khung */
   background-position: center; /* canh giữa ảnh */
   background-repeat: no-repeat; /* không lặp ảnh */
@@ -655,7 +638,7 @@ section {
   height: 200px; /* hoặc đặt chiều cao mong muốn */
 }
 .cover3 {
-  background-image: url("img3.jpg");
+  background-image: url("assets/images/img3.jpg");
   background-size: cover; /* cho ảnh phủ kín khung */
   background-position: center; /* canh giữa ảnh */
   background-repeat: no-repeat; /* không lặp ảnh */
@@ -663,7 +646,7 @@ section {
   height: 200px; /* hoặc đặt chiều cao mong muốn */
 }
 .cover4 {
-  background-image: url("img4.png");
+  background-image: url("assets/images/img4.png");
   background-size: cover; /* cho ảnh phủ kín khung */
   background-position: center; /* canh giữa ảnh */
   background-repeat: no-repeat; /* không lặp ảnh */
@@ -837,7 +820,7 @@ footer {
   height: 90px;
   background-size: cover;
   position: sticky;
-  background-image: url("Picture2.png");
+  background-image: url("assets/images/Picture2.png");
 }
 .bottom {
   border-top: 1px solid rgba(255, 255, 255, 0.08);
@@ -1105,47 +1088,30 @@ footer {
     transition: none !important;
   }
 }
-.brand-icon {
-  width: 28px; /* Kích thước vừa vặn cho icon */
-  height: 28px;
-  object-fit: contain;
-  display: block;
-}
 .logo-card {
   display: flex !important;
   justify-content: center !important;
   align-items: center !important;
   padding: 12px !important;
   gap: 0 !important;
-
-  /* Kích thước khung */
-  min-width: 180px; /* Độ rộng khung */
-  height: 120px; /* Chiều cao khung */
-
-  /* Giữ nguyên trang trí */
+  min-width: 180px;
+  height: 120px;
   background: #fff;
   border: 1px solid #e6eef5;
   border-radius: 16px;
-
-  /* Màu sắc */
   filter: none !important;
   opacity: 1 !important;
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-/* Kích thước ảnh */
 .brand-icon {
-  width: 100% !important; /* Chiếm hết chiều ngang khung */
-  height: 100% !important; /* Chiếm hết chiều dọc khung */
-
-  /* QUAN TRỌNG: contain giúp logo to nhất có thể mà KHÔNG bị méo/cắt */
+  width: 100% !important;
+  height: 100% !important;
   object-fit: contain !important;
-
   margin: 0 !important;
   display: block !important;
 }
 
-/* Kích thước chữ */
 .brand-text {
   display: none !important;
 }
@@ -1158,22 +1124,14 @@ footer {
 .logo-card a:focus,
 .logo-card a:active,
 .logo-card a:visited {
-  /* Dùng !important để đè lên mọi cài đặt cũ */
   outline: none !important;
   border: none !important;
   box-shadow: none !important;
-
-  /* Đảm bảo link chiếm hết diện tích khung để dễ bấm */
   display: flex !important;
-  width: 200% !important;
-  height: 200% !important;
+  width: 100% !important;
+  height: 100% !important;
   align-items: center !important;
   justify-content: center !important;
-}
-form .row {
-  display: grid;
-  grid-template-columns: 1fr 1fr; 
-  gap: 12px;
 }
 
 @media (max-width: 600px) {
