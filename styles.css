@@ -781,6 +781,21 @@ section {
   background: rgba(255, 255, 255, 0.06);
   border: 1px solid rgba(255, 255, 255, 0.12);
   color: #eaf2f9;
+  display: flex;
+  flex-direction: column;
+}
+#contactForm {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+#contactForm .field:has(textarea) {
+  flex: 1;
+}
+#contactForm textarea {
+  flex: 1;
+  min-height: 110px;
+  resize: vertical;
 }
 form .row {
   display: grid;
