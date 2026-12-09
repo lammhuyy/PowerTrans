@@ -17,22 +17,19 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="styles.css" />
-
     <link rel="icon" type="image/png" href="logo tab.ico" />
-
-    <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
     <header id="header" class="header">
       <nav class="nav" aria-label="Main">
-        <div class="brand">
+        <a href="#home" class="brand" aria-label="PowerTrans Home">
           <div class="logo" aria-hidden="true"></div>
-        </div>
+        </a>
         <div class="nav-links">
           <a href="#home" data-i18n="nav_home">Trang chủ</a>
           <a href="#about" data-i18n="nav_about">Về chúng tôi</a>
-          <a href="#solutions" data-i18n="nav_solutions">Giải pháp</a>
           <a href="#milestones" data-i18n="nav_milestones">Cột mốc</a>
+          <a href="#solutions" data-i18n="nav_solutions">Giải pháp</a>
           <a href="#projects" data-i18n="nav_projects">Dự án</a>
           <a href="#contact" data-i18n="nav_contact">Liên hệ</a>
         </div>
@@ -48,32 +45,35 @@
         </button>
 
         <button
-          class="btn"
+          class="btn nav-cta"
           onclick="scrollToId('contact')"
           data-i18n="btn_quote"
         >
           Liên hệ tư vấn
         </button>
         <button
-          class="btn btn-outline menu-toggle"
+          class="menu-toggle"
+          id="menuToggle"
           aria-label="Menu"
+          aria-expanded="false"
+          aria-controls="mobileMenu"
           onclick="toggleMenu()"
         >
           ☰
         </button>
       </nav>
-      <div id="mobileMenu" class="mobile-menu" style="display: none">
+      <div id="mobileMenu" class="mobile-menu" inert>
         <a href="#home" onclick="toggleMenu()" data-i18n="nav_home"
           >Trang chủ</a
         >
         <a href="#about" onclick="toggleMenu()" data-i18n="nav_about"
           >Về chúng tôi</a
         >
-        <a href="#solutions" onclick="toggleMenu()" data-i18n="nav_solutions"
-          >Giải pháp</a
-        >
         <a href="#milestones" onclick="toggleMenu()" data-i18n="nav_milestones"
           >Cột mốc</a
+        >
+        <a href="#solutions" onclick="toggleMenu()" data-i18n="nav_solutions"
+          >Giải pháp</a
         >
         <a href="#projects" onclick="toggleMenu()" data-i18n="nav_projects"
           >Dự án</a
@@ -1552,22 +1552,61 @@
         if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
       }
 
-      // Header solid on scroll
+      // Header solid on scroll & active nav link highlight
       const header = $("#header");
-      const onScrollHeader = () => {
-        if (window.scrollY > 80) header.classList.add("solid");
-        else header.classList.remove("solid");
+      const navLinks = $$('.nav-links a[href^="#"], .mobile-menu a[href^="#"]:not(.btn)');
+      const trackedSections = ["home", "about", "milestones", "solutions", "projects", "contact"]
+        .map((id) => document.getElementById(id))
+        .filter(Boolean);
+
+      const updateActiveNav = () => {
+        const headerH = header ? header.offsetHeight : 72;
+        const scrollPos = window.scrollY + headerH + Math.min(180, window.innerHeight * 0.25);
+        let currentId = trackedSections[0] ? trackedSections[0].id : "home";
+        for (const sec of trackedSections) {
+          if (sec.offsetTop <= scrollPos) {
+            currentId = sec.id;
+          }
+        }
+        if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) {
+          const lastSec = trackedSections[trackedSections.length - 1];
+          if (lastSec) currentId = lastSec.id;
+        }
+        navLinks.forEach((link) => {
+          const isMatch = link.getAttribute("href") === "#" + currentId;
+          link.classList.toggle("active", isMatch);
+        });
       };
-      window.addEventListener("scroll", onScrollHeader);
+
+      const onScrollHeader = () => {
+        if (window.scrollY > 40) header.classList.add("solid");
+        else header.classList.remove("solid");
+        updateActiveNav();
+      };
+      window.addEventListener("scroll", onScrollHeader, { passive: true });
       onScrollHeader();
 
       // Mobile menu
-      function toggleMenu() {
+      function toggleMenu(forceState) {
         const m = $("#mobileMenu");
-        if (m.style.display === "none" || !m.style.display)
-          m.style.display = "flex";
-        else m.style.display = "none";
+        const btn = $("#menuToggle");
+        if (!m) return;
+        const willOpen =
+          typeof forceState === "boolean" ? forceState : !m.classList.contains("open");
+        m.classList.toggle("open", willOpen);
+        m.inert = !willOpen;
+        if (btn) btn.setAttribute("aria-expanded", willOpen ? "true" : "false");
       }
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") toggleMenu(false);
+      });
+      document.addEventListener("click", (e) => {
+        const m = $("#mobileMenu");
+        if (m && m.classList.contains("open") && !header.contains(e.target)) {
+          toggleMenu(false);
+        }
+      });
 
       // Tabs
       function switchTab(which) {
@@ -1708,17 +1747,6 @@
           btn.disabled = false;
         }
       }
-
-      // Accessibility: focus ring
-      const focusables =
-        'a, button, input, textarea, [tabindex]:not([tabindex="-1"])';
-      $$(focusables).forEach((el) => {
-        el.addEventListener(
-          "focus",
-          () => (el.style.outline = "2px solid #2ECC71")
-        );
-        el.addEventListener("blur", () => (el.style.outline = "none"));
-      });
 
       // Year
       $("#year").textContent = new Date().getFullYear();
