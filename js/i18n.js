@@ -1,7 +1,7 @@
 // --- I18N CONFIGURATION ---
 const translations = {
   vi: {
-    page_title: "PowerTrans — Định hình Tương lai Năng lượng Tái tạo",
+    page_title: "PowerTrans - Định hình Tương lai Năng lượng Tái tạo",
     nav_home: "Trang chủ",
     nav_about: "Về chúng tôi",
     nav_solutions: "Giải pháp",
@@ -65,7 +65,7 @@ const translations = {
     mile_sub: "Các cột mốc phát triển",
     mile_1_big: "tấm pin & inverter đã cung cấp",
     mile_1_desc: "Hoàn thành > 20 dự án với tổng công suất ~15 MW",
-    mile_2_year: "2020 – Nay",
+    mile_2_year: "2020 - Nay",
     mile_2_big_pre: "Đạt doanh thu ~",
     mile_2_big_suff: "(thiết bị)",
     unit_musd: " Tr USD",
@@ -116,7 +116,7 @@ const translations = {
     form_phone: "Điện thoại",
     form_msg: "Lời nhắn",
     ph_msg: "Yêu cầu, công suất, địa điểm lắp đặt...",
-    form_note: "Chúng tôi sẽ phản hồi trong 1–2 ngày làm việc.",
+    form_note: "Chúng tôi sẽ phản hồi trong 1-2 ngày làm việc.",
     btn_submit: "Gửi yêu cầu",
     form_err_required: "Vui lòng điền đầy đủ Họ tên, Email và Lời nhắn.",
     form_err_email: "Vui lòng nhập địa chỉ Email hợp lệ.",
@@ -133,7 +133,7 @@ const translations = {
       "Tòa nhà Lucky House - 262 Huỳnh Văn Bánh, Phường Phú Nhuận, Thành phố Hồ Chí Minh, Việt Nam",
   },
   en: {
-    page_title: "PowerTrans — Shaping the Future of Renewable Energy",
+    page_title: "PowerTrans - Shaping the Future of Renewable Energy",
     nav_home: "Home",
     nav_about: "About Us",
     nav_solutions: "Solutions",
@@ -197,7 +197,7 @@ const translations = {
     mile_sub: "Milestones of Development",
     mile_1_big: "of solar panels & inverters are supplied",
     mile_1_desc: "Completed > 20 projects with a total capacity of ~15 MW",
-    mile_2_year: "2020 – Present",
+    mile_2_year: "2020 - Present",
     mile_2_big_pre: "Achieved revenue of ~",
     mile_2_big_suff: "(equipment)",
     unit_musd: " M USD",
@@ -213,7 +213,7 @@ const translations = {
     sol_sub: "Comprehensive Solar Energy Services",
     sol_1_title: "Engineering & Consulting",
     sol_1_desc:
-      "Site surveys, PVsyst simulations, and tailored technical–financial optimization for each project",
+      "Site surveys, PVsyst simulations, and tailored technical-financial optimization for each project",
     sol_2_title: "Construction & Installation",
     sol_2_desc:
       "Safe and aesthetic execution, compliant with international standards, ensuring long-term operational efficiency",
@@ -248,7 +248,7 @@ const translations = {
     form_phone: "Phone",
     form_msg: "Message",
     ph_msg: "Requirements, capacity, installation location...",
-    form_note: "We will respond within 1–2 business days.",
+    form_note: "We will respond within 1-2 business days.",
     btn_submit: "Submit Request",
     form_err_required: "Please fill in your Full Name, Email, and Message.",
     form_err_email: "Please enter a valid Email address.",

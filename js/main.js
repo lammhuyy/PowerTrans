@@ -91,19 +91,27 @@ function switchTab(which) {
 }
 
 // Reveal on scroll (IntersectionObserver)
+const prefersReducedMotion =
+  window.matchMedia &&
+  window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
 const revealEls = $$(".reveal");
-const io = new IntersectionObserver(
-  (entries) => {
-    entries.forEach((e) => {
-      if (e.isIntersecting) {
-        e.target.classList.add("show");
-        io.unobserve(e.target);
-      }
-    });
-  },
-  { threshold: 0.14 }
-);
-revealEls.forEach((el) => io.observe(el));
+if (prefersReducedMotion) {
+  revealEls.forEach((el) => el.classList.add("show"));
+} else {
+  const io = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) {
+          e.target.classList.add("show");
+          io.unobserve(e.target);
+        }
+      });
+    },
+    { threshold: 0.14 }
+  );
+  revealEls.forEach((el) => io.observe(el));
+}
 
 // Counters on visibility
 const counters = $$(".counter");
@@ -114,6 +122,15 @@ function animateCounter(el) {
   const prefix = el.dataset.prefix || "";
   const suffix = el.dataset.suffix || "";
   const decimals = el.dataset.decimals ? parseInt(el.dataset.decimals, 10) : 0;
+
+  if (prefersReducedMotion) {
+    el.textContent =
+      prefix +
+      to.toFixed(decimals).replace(/\B(?=(\d{3})+(?!\d))/g, ",") +
+      suffix;
+    el.dataset.animated = "true";
+    return;
+  }
 
   function tick(now) {
     const p = Math.min(1, (now - start) / dur);
